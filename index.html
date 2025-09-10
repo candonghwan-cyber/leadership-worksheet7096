@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>리더십 언어 자기성찰 워크시트 (AI 버전)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Barun+Gothic:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" xintegrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoVBL5gI9kLmbGfnTYSDrO4DgTswEA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        body {
+            font-family: 'Nanum Barun Gothic', sans-serif;
+            background-color: #0d122b;
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        .page-break { page-break-before: always; }
+        
+        .spinner {
+            border: 2px solid rgba(255,255,255,.3);
+            border-left-color: #ffffff;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            animation: spin 1s linear infinite;
+        }
+        #ttsSpinner {
+             border: 2px solid rgba(255,255,255,.1);
+             border-left-color: #2dd4bf; /* teal-400 */
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .card {
+            background-color: rgba(18, 24, 53, 0.5); /* semi-transparent dark blue */
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(45, 212, 191, 0.2); /* teal-400 with opacity */
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .custom-checkbox {
+            appearance: none;
+            background-color: transparent;
+            border: 2px solid rgba(45, 212, 191, 0.5);
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 0.375rem;
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .custom-checkbox:checked {
+            background-color: #2dd4bf; /* teal-400 */
+            border-color: #2dd4bf;
+        }
+        .custom-checkbox:checked::after {
+            content: '✓';
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #0d122b;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        textarea, input[type="text"] {
+             background-color: rgba(30, 41, 59, 0.5) !important; /* slate-800 with opacity */
+        }
+        .page-nav-btn {
+            background-color: transparent;
+            border: 1px solid #334155; /* slate-700 */
+            color: #94a3b8; /* slate-400 */
+            width: 2.25rem;
+            height: 2.25rem;
+            font-size: 0.875rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+        .page-nav-btn.active-nav {
+            background-color: #2dd4bf; /* teal-400 */
+            color: #0d122b;
+            border-color: #2dd4bf;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="text-slate-300">
+    <div id="worksheet-wrapper">
+        <div class="container mx-auto p-4 sm:p-8 max-w-4xl" id="worksheet-container">
+            
+            <div class="flex justify-end mb-4 no-print">
+                <nav class="flex items-center space-x-2" id="page-nav">
+                    <button data-page="1" class="page-nav-btn active-nav">1</button>
+                    <button data-page="2" class="page-nav-btn">2</button>
+                    <button data-page="3" class="page-nav-btn">3</button>
+                    <button data-page="4" class="page-nav-btn">4</button>
+                </nav>
+            </div>
+            
+            <header class="text-center mb-12">
+                <h1 class="text-3xl font-bold text-white">리더십 언어 자기성찰 워크시트</h1>
+                <p class="text-slate-400 mt-4 text-lg">리더의 좋은 의도가 올바로 전달 되도록, 나의 언어 습관을 점검하고 성장하는 시간입니다.</p>
+            </header>
+
+            <div id="page1" class="main-container card p-6 sm:p-10">
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-3 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
+                    나의 언어 습관 돌아보기
+                </h2>
+                <div class="space-y-3" id="questions-container">
+                    <!-- Questions will be dynamically injected here -->
+                </div>
+                <div class="text-center mt-8 no-print">
+                    <button id="calculateBtn" class="bg-teal-400 hover:bg-teal-500 text-slate-900 font-bold py-3 px-8 rounded-lg transition duration-300 shadow-lg shadow-teal-500/20 hover:shadow-teal-500/40 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-teal-400 text-base">
+                        진단 결과 확인하기
+                    </button>
+                </div>
+            </div>
+
+            <div id="page2" class="main-container hidden mt-12 page-break">
+                <h2 class="text-3xl font-bold text-white mb-8 border-b border-slate-700 pb-4">진단 결과 및 자기 성찰</h2>
+                
+                <div class="card p-6 sm:p-8 mb-8">
+                    <h3 class="text-xl font-bold text-white mb-4">나의 리더십 언어 건강 점수</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="text-center bg-slate-800/50 p-4 rounded-lg border border-slate-700">
+                            <p class="text-lg text-slate-400">나의 건강 점수</p>
+                            <p id="totalScore" class="text-5xl font-bold text-teal-400">0점</p>
+                        </div>
+                        <div class="text-center bg-slate-800/50 p-4 rounded-lg border border-slate-700">
+                            <p class="text-lg text-slate-400">주의가 필요한 항목</p>
+                            <p id="totalCheckedCount" class="text-5xl font-bold text-amber-400">0개</p>
+                        </div>
+                    </div>
+                    <div class="relative h-80">
+                        <canvas id="scoreChart"></canvas>
+                    </div>
+                    <div class="mt-6 text-xs text-slate-500 p-3 bg-slate-800/50 rounded-md">
+                        <p class="font-bold text-slate-400">※ 대한민국 리더 평균 점수 데이터 소스 관련 주석:</p>
+                        <p class="mt-1">이 데이터는 특정 연구 결과를 직접 인용한 것이 아닌, 다수의 리더십 관련 자료(예: HBR, 국내 경영 연구소 보고서 등)에서 공통적으로 나타나는 한국형 리더십의 특징(강한 책임감과 추진력 대비, 위계적 문화로 인한 소통 및 위임의 어려움)을 종합적으로 고려하여 추론한 가상 평균 점수입니다. '책임과 권한', '열린 소통' 부문에서 상대적으로 낮은 점수를 부여하여 이러한 경향성을 반영했습니다.</p>
+                    </div>
+                </div>
+
+                <div class="card p-6 sm:p-8 mb-8">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-teal-400">✨ AI 코치의 맞춤 분석 및 조언</h3>
+                            <p class="text-slate-400 mt-1">나의 진단 결과를 바탕으로 개인화된 피드백을 받아보세요.</p>
+                        </div>
+                        <button id="playAnalysisBtn" class="bg-slate-800 hover:bg-slate-700 text-teal-400 font-bold p-2 rounded-full transition duration-300 flex items-center justify-center hidden shadow-sm" title="AI 분석 듣기">
+                            <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" /></svg>
+                            <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" viewBox="0 0 20 20" fill="currentColor"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1zm4 0a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" /></svg>
+                            <div id="ttsSpinner" class="spinner w-6 h-6 hidden"></div>
+                        </button>
+                    </div>
+                    <div id="ai-analysis-result" class="text-slate-300 bg-slate-700/50 p-4 rounded-md border border-slate-700 whitespace-pre-wrap leading-relaxed hidden mt-4"></div>
+                    <button id="getAnalysisBtn" class="border border-teal-400 text-teal-400 hover:bg-teal-400 hover:text-slate-900 font-bold py-2 px-5 rounded-lg transition duration-300 mt-4 flex items-center justify-center text-sm">
+                        <span class="btn-text">분석 요청하기</span>
+                        <div class="spinner hidden ml-2"></div>
+                    </button>
+                </div>
+
+                <div class="card p-6 sm:p-8">
+                    <h3 class="text-xl font-bold text-white mb-4">✨ 내가 지향하는 리더십 스타일</h3>
+                    <div class="mb-4">
+                        <label for="idealLeader" class="block text-slate-400 mb-2">내가 생각하는 이상적인 리더의 모습 정의</label>
+                        <textarea id="idealLeader" class="w-full h-20 p-3 border border-slate-700 rounded-md focus:ring-2 focus:ring-teal-400 focus:border-transparent transition text-slate-300 placeholder-slate-500" placeholder="예) 팀원들의 잠재력을 믿고 지지하며, 명확한 방향을 제시하는 리더"></textarea>
+                    </div>
+                    <div>
+                        <label for="idealLanguage" class="block text-slate-400 mb-2">이상적인 리더의 언어 습관이나 자주 쓰는 말은 무엇인가요?</label>
+                        <textarea id="idealLanguage" class="w-full h-20 p-3 border border-slate-700 rounded-md focus:ring-2 focus:ring-teal-400 focus:border-transparent transition text-slate-300 placeholder-slate-500" placeholder="예) '어떻게 하면 우리가 이 문제를 해결할 수 있을까?', '자네의 생각은 어때?'"></textarea>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-6 no-print">
+                    <button onclick="showPage(1)" class="border border-slate-600 text-slate-400 hover:bg-slate-700 font-bold py-2 px-6 rounded-lg transition">← 이전 페이지로</button>
+                    <button onclick="showPage(3)" class="bg-teal-400 hover:bg-teal-500 text-slate-900 font-bold py-2 px-6 rounded-lg transition">작성 완료 →</button>
+                </div>
+            </div>
+            
+            <div id="page3" class="main-container hidden mt-12 page-break">
+                <h2 class="text-3xl font-bold text-white mb-8 border-b border-slate-700 pb-4">개인차원의 변화</h2>
+                <div class="card p-6 sm:p-8">
+                    <h3 class="text-xl font-bold text-white mb-2">✨ 나의 리더십 언어 습관 만들기</h3>
+                    <p class="text-slate-400 mb-6">앞서 체크한 문항을 AI 코치에게 제안 받고, 건강한 언어 습관으로 완성해보시길 바랍니다.</p>
+                    <div id="detailed-results-container" class="space-y-6">
+                        <!-- Detailed results will be injected here -->
+                    </div>
+                </div>
+                <div class="flex justify-between mt-6 no-print">
+                    <button onclick="showPage(2)" class="border border-slate-600 text-slate-400 hover:bg-slate-700 font-bold py-2 px-6 rounded-lg transition">← 이전 페이지로</button>
+                    <button onclick="showPage(4)" class="bg-teal-400 hover:bg-teal-500 text-slate-900 font-bold py-2 px-6 rounded-lg transition">작성 완료 →</button>
+                </div>
+            </div>
+
+            <div id="page4" class="main-container hidden mt-12 page-break">
+                <h2 class="text-3xl font-bold text-white mb-8 border-b border-slate-700 pb-4">팀 차원의 변화</h2>
+                <div class="card p-6 sm:p-8 mb-8">
+                    <div class="flex flex-wrap justify-between items-center mb-3 gap-4">
+                        <h3 class="text-xl font-bold text-white">✨ 우리 팀만의 소통 규칙 만들기 (Ground Rule)</h3>
+                        <button id="generateRulesBtn" class="border border-teal-400 text-teal-400 hover:bg-teal-400 hover:text-slate-900 font-bold text-sm py-2 px-4 rounded-lg transition duration-300 flex items-center">
+                            <span class="btn-text">💡 AI 추천 규칙 생성</span>
+                            <div class="spinner hidden ml-2"></div>
+                        </button>
+                    </div>
+                    <p class="text-slate-400 mb-4">나의 진단 결과를 바탕으로 AI 추천을 받고, 우리 팀만의 새로운 소통 규칙을 만들어보세요.</p>
+                    <textarea id="teamRulesTextarea" class="w-full h-40 p-3 border border-slate-700 rounded-md focus:ring-2 focus:ring-teal-400 focus:border-transparent transition text-slate-300 placeholder-slate-500" placeholder="예시) 1. 아이디어 제안 시 '현실적으로 어렵다'는 말 대신 '어떻게 하면 가능할까?'로 대화를 이어간다. 2. 매주 금요일, 동료의 작은 성공이나 기여에 대해 한 가지씩 칭찬을 나눈다."></textarea>
+                </div>
+
+                <div id="team-activities-section" class="card p-6 sm:p-8">
+                    <div class="flex flex-wrap justify-between items-center mb-3 gap-4">
+                        <h3 class="text-xl font-bold text-white mb-2">✨ 우리 팀의 소통 규칙을 강화하는 팀 단위 활동</h3>
+                        <button id="getTeamActivitiesBtn" class="bg-teal-400 hover:bg-teal-500 text-slate-900 font-bold py-2 px-5 rounded-lg transition duration-300 flex items-center justify-center text-sm">
+                            <span class="btn-text">💡 AI 추천 팀 활동 생성</span>
+                            <div class="spinner hidden ml-2"></div>
+                        </button>
+                    </div>
+                    <p class="text-slate-400 mb-4">소통 규칙을 토대로 AI 추천을 받고, 우리 팀의 팀 단위 활동을 만들어보세요.</p>
+                    <div id="ai-team-activities-result" class="text-slate-300 space-y-4">
+                        <div class="mb-4">
+                            <label for="activityName" class="block font-bold text-teal-400 mb-1">활동명</label>
+                            <input type="text" id="activityName" placeholder="예) 칭찬 샤워" class="w-full p-2 border border-slate-700 rounded-md focus:ring-2 focus:ring-teal-400 text-slate-200 placeholder-slate-500">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                            <div>
+                                <label for="activityTiming" class="block font-bold text-teal-400 mb-1">시기</label>
+                                <input type="text" id="activityTiming" placeholder="예) 매주 금요일 오후" class="w-full p-2 border border-slate-700 rounded-md focus:ring-2 focus:ring-teal-400 text-slate-200 placeholder-slate-500">
+                            </div>
+                            <div>
+                                <label for="activityPlace" class="block font-bold text-teal-400 mb-1">장소</label>
+                                <input type="text" id="activityPlace" placeholder="예) 회의실 또는 온라인" class="w-full p-2 border border-slate-700 rounded-md focus:ring-2 focus:ring-teal-400 text-slate-200 placeholder-slate-500">
+                            </div>
+                            <div>
+                                <label for="activityDuration" class="block font-bold text-teal-400 mb-1">시간</label>
+                                <input type="text" id="activityDuration" placeholder="예) 약 15분" class="w-full p-2 border border-slate-700 rounded-md focus:ring-2 focus:ring-teal-400 text-slate-200 placeholder-slate-500">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="activityMethod" class="block font-bold text-teal-400 mb-1">진행 방법</label>
+                            <textarea id="activityMethod" placeholder="예) 1. 각자 포스트잇에 동료의 칭찬할 점을 익명으로 작성합니다. 2. 리더가 포스트잇을 수집하여 낭독합니다." rows="10" class="w-full p-2 border border-slate-700 rounded-md focus:ring-2 focus:ring-teal-400 text-slate-300 placeholder-slate-500" oninput="autoResizeTextarea(this)"></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label for="activityContinuation" class="block font-bold text-teal-400 mb-1">지속방안</label>
+                            <textarea id="activityContinuation" placeholder="예) 매월 마지막 주 금요일에 정례화하여 '이달의 칭찬왕'을 선정하고 작은 상품을 수여합니다." class="w-full p-2 border border-slate-700 rounded-md focus:ring-2 focus:ring-teal-400 text-slate-300 placeholder-slate-500" oninput="autoResizeTextarea(this)"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-6 no-print">
+                    <button onclick="showPage(3)" class="border border-slate-600 text-slate-400 hover:bg-slate-700 font-bold py-2 px-6 rounded-lg transition">← 이전 페이지로</button>
+                    <button id="downloadImageBtn" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded-lg transition flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                           <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" />
+                        </svg>
+                        <span id="image-btn-text">이미지로 보관하기</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const questions = [
+            { category: 1, text: "이건 제가 해봐서 아는데, 이렇게 하면 아마 더 빠를 거예요.", context: "(효율적인 방법을 제시하고 싶을 때)", interpretation: "자신의 방식만 정답이라고 여겨, 팀원의 새로운 시도나 의견을 막을 수 있습니다." },
+            { category: 1, text: "이건 OO님 전문 분야니까, 믿고 맡길게요. 잘해주실 거라 믿어요.", context: "(믿고 위임하며 동기를 부여하고 싶을 때)", interpretation: "과도한 기대감은 부담으로 작용하며, 구체적인 방향성 없는 위임은 방치로 느껴질 수 있습니다." },
+            { category: 1, text: "이건 워낙 급한 건이라 제가 빠르게 처리할게요. 다른 업무 먼저 보고 계세요.", context: "(긴급 상황에 직접 개입하며 팀의 부담을 덜어주고 싶을 때)", interpretation: "리더가 해결사로 나서는 모습은 팀원의 문제 해결 경험과 성장의 기회를 빼앗을 수 있습니다." },
+            { category: 1, text: "아, 제가 좀 걱정했던 부분이 결국 문제가 됐군요. 괜찮아요, 같이 해결해봅시다.", context: "(예상했던 문제 발생 시, 팀원을 안심시키고 싶을 때)", interpretation: "'그럴 줄 알았다'는 뉘앙스는 팀원을 위축시키고, 도전적인 시도를 주저하게 만듭니다." },
+            { category: 1, text: "혹시 제가 너무 당연한 걸 여쭤보나요? 더블체크 차원에서요.", context: "(꼼꼼하게 확인하고 싶을 때)", interpretation: "겸손한 표현처럼 보이지만, 상대방이 당연한 것을 모른다고 암시하여 무안하게 만들 수 있습니다." },
+            { category: 2, text: "고생 많았어요. 딱 한 가지만 더 보완하면 완벽할 것 같아요.", context: "(더 좋은 결과물을 위해 피드백하고 싶을 때)", interpretation: "긍정적인 피드백 없이 아쉬운 점만 이야기하면, 팀원은 자신의 노력을 인정받지 못했다고 느낍니다." },
+            { category: 2, text: "좋은 아이디어인데, 현실적으로 가능할지부터 빠르게 검토해보죠.", context: "(아이디어의 실현 가능성을 빠르게 판단하고 싶을 때)", interpretation: "효율성을 강조하며, 창의적인 아이디어가 충분히 논의되기도 전에 차단될 수 있습니다." },
+            { category: 2, text: "예전에 이런 방식으로 성공한 경험이 있는데, 참고해보는 건 어때요?", context: "(과거의 성공 경험을 팁으로 공유하고 싶을 때)", interpretation: "리더의 과거 성공 방식이 현재에도 유효할 것이라는 암묵적인 강요로 느껴질 수 있습니다." },
+            { category: 2, text: "고생한 건 알겠는데, 그래서 핵심이 뭐죠? 결론부터 말해줄래요?", context: "(빠르게 본론으로 들어가고 싶을 때)", interpretation: "과정의 노력을 무시하고 결과만 요구하는 것처럼 보여, 팀원의 동기를 저하시킬 수 있습니다." },
+            { category: 2, text: "결과가 아쉽지만 괜찮아요. 이번 건은 좋은 경험 했다고 생각하죠.", context: "(실패한 팀원을 위로하고 싶을 때)", interpretation: "배움의 기회를 덮어버리고, 실패의 원인을 깊이 성찰하지 못하게 만들 수 있습니다." },
+            { category: 3, text: "이 문제는 OO님이 책임지고 한번 해결해보세요. 어떻게 하는지는 알아서.", context: "(권한을 위임하며 주도적인 해결을 기대할 때)", interpretation: "리더의 지원과 가이드라인 없이 책임만 위임하여, 팀원을 막막하게 만들 수 있습니다." },
+            { category: 3, text: "다른 팀들 진행 속도가 빠르네요. 우리도 속도를 좀 더 내볼까요?", context: "(팀의 진행 속도를 높이고 싶을 때)", interpretation: "불필요한 비교와 경쟁을 통해 팀에 압박감을 주고, 과정보다 속도에만 집중하게 만듭니다." },
+            { category: 3, text: "어려운 거 알지만, 어떻게든 이번 주 안에 끝내봅시다. 우리 팀은 할 수 있어요.", context: "(팀의 단합을 통해 위기를 극복하고 싶을 때)", interpretation: "현실적인 어려움을 무시하고 '정신력'만 강조하여, 팀원들에게 과도한 부담감을 줄 수 있습니다." },
+            { category: 3, text: "윗분들이 한눈에 이해하시기 쉽도록, 보고서의 핵심 메시지와 디자인을 좀 더 가다듬어 줄 수 있을까요?", context: "(보고의 목적을 공유하며 완성도를 높이고 싶을 때)", interpretation: "보고의 본질보다 형식에 치중하게 만들어, 불필요한 작업과 스트레스를 유발할 수 있습니다." },
+            { category: 3, text: "이 업무가 오늘 꼭 마무리되어야 하는데, 혹시 도움이 필요한 부분이 있을까요?", context: "(마감 준수를 독려하며 지원 의사를 표현하고 싶을 때)", interpretation: "질문의 형식을 띠고 있지만, 거절하기 어려운 분위기를 조성하여 야근을 압박하는 것처럼 느껴질 수 있습니다." },
+            { category: 4, text: "자세한 얘기는 됐고, 그래서 결론이 뭐죠? 우리가 뭘 해야 하는지만 빠르게 정해요.", context: "(효율적인 회의 진행을 위해)", interpretation: "배경과 과정에 대한 충분한 공유 없이 결론만 요구하여, 팀원들의 참여와 이해를 제한할 수 있습니다." },
+            { category: 4, text: "좋은 의견인데, 지금 논의할 건 아닌 것 같네요. 일단 하던 거에 집중하죠.", context: "(논의의 초점을 유지하고 싶을 때)", interpretation: "합리적인 제안처럼 보이지만, 새로운 아이디어를 논외로 미루며 정중하게 거절하는 방식이 될 수 있습니다." },
+            { category: 4, text: "이건 좀 더 논의가 필요하겠네요. 일단 오늘은 여기까지 하고 다음에 다시 이야기하죠.", context: "(신중한 논의를 위해 시간을 확보하고 싶을 때)", interpretation: "존중하는 태도 같지만, 중요한 논의를 회피하거나 결정을 지연시키는 의도로 비춰질 수 있습니다." },
+            { category: 4, text: "이 업무가 생각보다 오래 걸리네요. 혹시 이슈 있어요?", context: "(업무 진행 상황을 확인하고 싶을 때)", interpretation: "도움의 의도와 달리, 팀원의 역량이나 업무 속도에 대한 불만을 표현하는 것처럼 들릴 수 있습니다." },
+            { category: 4, text: "다른 의견 없으시죠? 그럼 이걸로 결정하고 진행하겠습니다.", context: "(신속하게 의사결정을 하고 싶을 때)", interpretation: "침묵을 동의로 간주하며, 반대 의견이나 더 나은 아이디어를 낼 수 있는 기회를 차단할 수 있습니다." }
+        ];
+        const categoryNames = { 1: "신뢰와 자율성", 2: "성장 기회", 3: "책임과 권한", 4: "열린 소통" };
+        let userResults = {};
+        let scoreChart = null;
+        let currentAudio = null;
+        
+        // API 키를 여기에 직접 삽입합니다.
+        const API_KEY = "AIzaSyAYZy7T7s_F2ms3KR33duqbfl08PiZvtlU"; 
+        const TEXT_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+        const TTS_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${API_KEY}`;
+
+        async function callGemini(prompt) {
+            try {
+                const response = await fetch(TEXT_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                if (!response.ok) {
+                    const errorBody = await response.json();
+                    console.error("API Error Body:", errorBody);
+                    if(errorBody.error.message.includes("API key not valid")) {
+                         return "오류: API 키가 올바르지 않습니다. 키를 확인해주세요.";
+                    }
+                    throw new Error(`API call failed with status: ${response.status}`);
+                }
+                const result = await response.json();
+                return result.candidates?.[0]?.content?.parts?.[0]?.text || "죄송합니다. 답변을 생성하는 데 실패했습니다.";
+            } catch (error) {
+                console.error("Gemini API call error:", error);
+                return `오류가 발생했습니다: ${error.message}. 네트워크 연결을 확인하거나 잠시 후 다시 시도해 주세요.`;
+            }
+        }
+        
+        const questionsContainer = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            questionsContainer.innerHTML += `
+                <div class="border border-slate-700 rounded-lg p-4 bg-slate-800/50 hover:bg-slate-700/50 transition-colors duration-200">
+                    <label for="q${index}" class="flex items-start space-x-4 cursor-pointer">
+                        <input type="checkbox" id="q${index}" data-index="${index}" class="custom-checkbox">
+                        <div class="flex-1 text-slate-300">
+                            <span class="font-bold text-slate-200 text-sm sm:text-base">"${q.text}"</span>
+                            <span class="text-slate-400 text-sm ml-1">${q.context}</span>
+                        </div>
+                    </label>
+                </div>`;
+        });
+        
+        // --- Navigation ---
+        function showPage(pageNumber) {
+            document.querySelectorAll('.main-container').forEach(page => {
+                page.classList.add('hidden');
+            });
+            document.querySelectorAll('.page-nav-btn').forEach(btn => {
+                btn.classList.remove('active-nav');
+            });
+            const pageToShow = document.getElementById(`page${pageNumber}`);
+            const navBtn = document.querySelector(`.page-nav-btn[data-page="${pageNumber}"]`);
+            if(pageToShow) {
+                pageToShow.classList.remove('hidden');
+                if(navBtn) navBtn.classList.add('active-nav');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        document.getElementById('calculateBtn').addEventListener('click', () => {
+            calculateResults();
+            showPage(2);
+        });
+
+        document.querySelectorAll('.page-nav-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const pageNum = e.target.dataset.page;
+                // Only allow navigation if results are calculated (for pages > 1)
+                if (pageNum === '1' || userResults.totalScore !== undefined) {
+                    showPage(pageNum);
+                } else {
+                    alert("먼저 1페이지의 진단 결과 확인하기 버튼을 눌러주세요.");
+                }
+            });
+        });
+        
+        // Other event listeners
+        document.getElementById('getAnalysisBtn').addEventListener('click', getPersonalizedAnalysis);
+        document.getElementById('generateRulesBtn').addEventListener('click', generateTeamRules);
+        document.getElementById('detailed-results-container').addEventListener('click', handleRephraseClick);
+        document.getElementById('playAnalysisBtn').addEventListener('click', handlePlayAnalysisClick);
+        document.getElementById('getTeamActivitiesBtn').addEventListener('click', generateTeamActivities);
+        document.getElementById('downloadImageBtn').addEventListener('click', downloadImage);
+        
+        function autoResizeTextarea(element) {
+            element.style.height = 'auto';
+            element.style.height = (element.scrollHeight) + 'px';
+        }
+
+
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) { bytes[i] = binaryString.charCodeAt(i); }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcmInt16Array, sampleRate) {
+            const numChannels = 1, bitsPerSample = 16, dataSize = pcmInt16Array.byteLength;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+            const writeString = (offset, string) => { for (let i = 0; i < string.length; i++) view.setUint8(offset + i, string.charCodeAt(i)); };
+            writeString(0, 'RIFF');
+            view.setUint32(4, 36 + dataSize, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * numChannels * (bitsPerSample / 8), true);
+            view.setUint16(32, numChannels * (bitsPerSample / 8), true);
+            view.setUint16(34, bitsPerSample, true);
+            writeString(36, 'data');
+            view.setUint32(40, dataSize, true);
+            for (let i = 0; i < pcmInt16Array.length; i++) view.setInt16(44 + i * 2, pcmInt16Array[i], true);
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        async function getPersonalizedAnalysis() {
+            if (!userResults.checkedPhrases || userResults.checkedPhrases.length === 0) {
+                document.getElementById('ai-analysis-result').textContent = "먼저 체크리스트를 진행하고 [진단 결과 확인하기] 버튼을 눌러주세요. 개선할 항목이 없는 경우 AI 분석을 제공하지 않습니다.";
+                document.getElementById('ai-analysis-result').classList.remove('hidden');
+                return;
+            }
+            const button = document.getElementById('getAnalysisBtn');
+            toggleButtonLoading(button, true);
+            const { totalScore, totalChecked, checkedPhrases, categoryScores, categoryNames } = userResults;
+            const lowestCategories = categoryScores.map((score, index) => ({ score, name: categoryNames[index + 1] })).sort((a, b) => a.score - b.score).slice(0, 2).map(cat => cat.name);
+            const prompt = `당신은 통찰력 있고 따뜻한 리더십 코치입니다. 리더의 자기성찰 결과를 바탕으로 한국어로 개인 맞춤 분석을 제공해주세요.
+            - 총점: ${totalScore}/100, 체크한 문항 수: ${totalChecked}개
+            - 체크한 문장들: ${checkedPhrases.join(', ')}
+            - 점수가 낮은 영역: ${lowestCategories.join(', ')}
+            이 정보를 바탕으로 2~3문단 분량의 맞춤형 분석을 작성해주세요. 1. 자기 성찰에 대한 노력을 긍정적으로 격려하며 시작하세요. 2. 선택한 문장들에서 나타나는 핵심적인 패턴이나 주제(예: 마이크로매니징 경향, 압박감 조성, 소통 회피 등)를 1~2가지 짚어주세요. 3. 리더가 집중하면 좋을 구체적인 마인드셋 변화를 한 가지 제안해주세요. 4. 이번 주에 즉시 시도해볼 수 있는 작고 실용적인 행동 한 가지를 제안해주세요.`;
+            const result = await callGemini(prompt);
+            document.getElementById('ai-analysis-result').textContent = result;
+            document.getElementById('ai-analysis-result').classList.remove('hidden');
+            document.getElementById('playAnalysisBtn').classList.remove('hidden');
+            toggleButtonLoading(button, false);
+            button.querySelector('.btn-text').textContent = "분석 완료";
+        }
+
+        async function generateTeamActivities() {
+            const existingRules = document.getElementById('teamRulesTextarea').value.trim();
+            if (!existingRules) {
+                alert("먼저 '우리 팀만의 소통 규칙'을 작성해주세요. AI가 규칙을 강화할 팀 활동을 제안해 드립니다.");
+                return;
+            }
+            const button = document.getElementById('getTeamActivitiesBtn');
+            toggleButtonLoading(button, true);
+            
+            const prompt = `당신은 구글(Google)의 조직 개발 전문가입니다. 한 팀이 만든 '소통 규칙'은 다음과 같습니다.
+            ---
+            [팀 소통 규칙]
+            ${existingRules}
+            ---
+            이 규칙을 팀 문화로 만들기 위한 창의적인 '팀 단위 활동' 1가지를 제안해주세요.
+
+            **생성 가이드:**
+            - **핵심 내용만 간결하게** 작성해주세요.
+            - **진행 방법**은 구체적인 절차를 **번호 매기기 목록**으로 명확하게 설명해주세요.
+            - 최종 결과물은 다른 설명 없이, 아래 형식을 정확히 따라서 각 항목에 대한 내용을 채워주세요.
+
+            **출력 형식:**
+            활동명: [여기에 활동명]
+            ---
+            시기: [여기에 추천 시기]
+            ---
+            장소: [여기에 추천 장소]
+            ---
+            시간: [여기에 추천 시간]
+            ---
+            진행 방법: [여기에 번호 매기기 목록으로 된 진행 방법]
+            ---
+            지속방안: [여기에 활동을 지속할 아이디어]
+            `;
+
+            let result = await callGemini(prompt);
+            const parts = result.split('---').map(p => p.trim());
+            const activity = {
+                name: parts[0]?.replace(/^활동명:\s*/, ''),
+                timing: parts[1]?.replace(/^시기:\s*/, ''),
+                place: parts[2]?.replace(/^장소:\s*/, ''),
+                duration: parts[3]?.replace(/^시간:\s*/, ''),
+                method: parts[4]?.replace(/^진행 방법:\s*/, ''),
+                continuation: parts[5]?.replace(/^지속방안:\s*/, '')
+            };
+
+            document.getElementById('activityName').value = activity.name || '';
+            document.getElementById('activityTiming').value = activity.timing || '';
+            document.getElementById('activityPlace').value = activity.place || '';
+            document.getElementById('activityDuration').value = activity.duration || '';
+
+            const methodTextarea = document.getElementById('activityMethod');
+            methodTextarea.value = activity.method || '';
+            autoResizeTextarea(methodTextarea);
+
+            const continuationTextarea = document.getElementById('activityContinuation');
+            continuationTextarea.value = activity.continuation || '';
+            autoResizeTextarea(continuationTextarea);
+            
+            toggleButtonLoading(button, false);
+            button.querySelector('.btn-text').textContent = "💡 팀 활동 다시 제안받기";
+        }
+
+        async function handlePlayAnalysisClick() {
+            const button = document.getElementById('playAnalysisBtn');
+            const playIcon = document.getElementById('playIcon');
+            const pauseIcon = document.getElementById('pauseIcon');
+            const spinner = document.getElementById('ttsSpinner');
+
+            if (currentAudio && !currentAudio.paused) {
+                currentAudio.pause();
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+                return;
+            }
+            if (currentAudio && currentAudio.paused) {
+                currentAudio.play();
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+                return;
+            }
+            const textToSpeak = document.getElementById('ai-analysis-result').textContent;
+            if (!textToSpeak || textToSpeak.startsWith("먼저")) return;
+
+            playIcon.classList.add('hidden');
+            spinner.classList.remove('hidden');
+            button.disabled = true;
+
+            try {
+                const payload = {
+                    contents: [{ parts: [{ text: `Say in a calm and encouraging coaching tone: ${textToSpeak}` }] }],
+                    generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Charon" } } } },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+                const response = await fetch(TTS_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                if (!response.ok) throw new Error(`TTS API failed with status ${response.status}`);
+                const result = await response.json();
+                const audioData = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+                const mimeType = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                    const pcmBuffer = base64ToArrayBuffer(audioData);
+                    const pcm16Data = new Int16Array(pcmBuffer);
+                    const wavBlob = pcmToWav(pcm16Data, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    currentAudio = new Audio(audioUrl);
+                    currentAudio.play();
+                    spinner.classList.add('hidden');
+                    pauseIcon.classList.remove('hidden');
+                    button.disabled = false;
+                    currentAudio.onended = () => {
+                        playIcon.classList.remove('hidden');
+                        pauseIcon.classList.add('hidden');
+                        currentAudio = null;
+                    };
+                } else { throw new Error("Invalid audio data in response."); }
+            } catch (error) {
+                console.error("TTS generation error:", error);
+                spinner.classList.add('hidden');
+                playIcon.classList.remove('hidden');
+                button.disabled = false;
+            }
+        }
+        
+        function toggleButtonLoading(button, isLoading) {
+            const btnText = button.querySelector('.btn-text');
+            const spinner = button.querySelector('.spinner');
+            if (isLoading) {
+                button.disabled = true;
+                if(btnText) btnText.textContent = '생성 중...';
+                spinner.classList.remove('hidden');
+            } else {
+                button.disabled = false;
+                spinner.classList.add('hidden');
+            }
+        }
+
+        function calculateResults() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            let totalChecked = 0;
+            const categoryCheckedCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+            const checkedIndices = new Set();
+            const checkedPhrases = [];
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    totalChecked++;
+                    const question = questions[cb.dataset.index];
+                    categoryCheckedCounts[question.category]++;
+                    checkedIndices.add(parseInt(cb.dataset.index));
+                    checkedPhrases.push(question.text);
+                }
+            });
+            const totalScore = Math.round(((20 - totalChecked) / 20) * 100);
+            document.getElementById('totalScore').textContent = `${totalScore}점`;
+            document.getElementById('totalCheckedCount').textContent = `${totalChecked}개`;
+            const categoryScores = Object.keys(categoryCheckedCounts).map(cat => Math.round(((5 - categoryCheckedCounts[cat]) / 5) * 100));
+            userResults = { totalScore, totalChecked, checkedPhrases, categoryScores, categoryNames };
+            populateDetailedResults(checkedIndices);
+            renderChart(categoryScores);
+        }
+
+        function populateDetailedResults(checkedIndices) {
+            const container = document.getElementById('detailed-results-container');
+            container.innerHTML = '';
+            const groupedQuestions = questions.reduce((acc, q, index) => {
+                q.originalIndex = index;
+                if (!acc[q.category]) acc[q.category] = [];
+                acc[q.category].push(q);
+                return acc;
+            }, {});
+
+            for (const categoryId in groupedQuestions) {
+                const categoryDiv = document.createElement('div');
+                let itemsHTML = groupedQuestions[categoryId].map((q) => {
+                    const isChecked = checkedIndices.has(q.originalIndex);
+                    const itemWrapperClass = isChecked ? 'border-l-4 border-teal-400' : 'border-l-4 border-transparent';
+                    const icon = isChecked ? `<span class="text-teal-400 font-bold mr-2">!</span>` : `<span class="text-slate-600 font-bold mr-2">•</span>`;
+                    let rephraseSection = isChecked ? `
+                        <div class="mt-3 pl-6">
+                            <textarea class="rephrase-textarea w-full h-40 p-2 border border-slate-700 rounded-md focus:ring-2 focus:ring-teal-400 text-slate-300 placeholder-slate-500"></textarea>
+                            <button data-rephrase-index="${q.originalIndex}" class="rephrase-btn mt-2 border border-teal-500 text-teal-500 hover:bg-teal-500 hover:text-slate-900 font-bold text-sm py-1.5 px-3 rounded-lg transition flex items-center">
+                                <span class="btn-text">💡 AI 제안 받기</span>
+                                <div class="spinner hidden ml-2"></div>
+                            </button>
+                        </div>` : '';
+
+                    return `
+                        <div class="p-4 rounded-r-md mb-2 ${itemWrapperClass} bg-slate-800/30">
+                            <p class="font-medium text-slate-300 flex items-start">
+                                <span class="mr-2">${icon}</span>
+                                <span>"${q.text}"</span>
+                            </p>
+                            <p class="text-sm text-slate-400 pl-6 mt-1">${q.interpretation}</p>
+                            ${rephraseSection}
+                        </div>`;
+                }).join('');
+
+                categoryDiv.innerHTML = `
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-3">${categoryNames[categoryId]}</h4>
+                        <div>${itemsHTML}</div>
+                    </div>`;
+                container.appendChild(categoryDiv);
+            }
+        }
+
+        function renderChart(categoryScores) {
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            Chart.defaults.color = '#94a3b8'; // slate-400
+            
+            if (scoreChart) scoreChart.destroy();
+            scoreChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.values(categoryNames),
+                    datasets: [{ 
+                        label: '나의 점수', 
+                        data: categoryScores, 
+                        backgroundColor: 'rgba(45, 212, 191, 0.6)', /* teal-400 with opacity */
+                        borderColor: 'rgba(45, 212, 191, 1)',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }, { 
+                        label: '리더 평균 (추정)', 
+                        data: [65, 70, 60, 55], 
+                        type: 'line', 
+                        fill: false, 
+                        borderColor: 'rgba(148, 163, 184, 0.8)', /* slate-400 */
+                        tension: 0.1, 
+                        pointBackgroundColor: 'rgba(148, 163, 184, 1)', 
+                        pointRadius: 4 
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { 
+                        y: { 
+                            beginAtZero: true, 
+                            max: 100, 
+                            title: { display: true, text: '점수 (100점 만점)', color: '#94a3b8' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#94a3b8' }
+                        }
+                    }, 
+                    plugins: { 
+                        legend: { 
+                            position: 'top', 
+                            labels: { 
+                                color: '#94a3b8',
+                                usePointStyle: false, 
+                            } 
+                        }, 
+                        tooltip: { 
+                            backgroundColor: 'rgba(15, 23, 42, 0.8)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#e2e8f0',
+                            callbacks: { label: (c) => `${c.dataset.label}: ${c.raw}점` } 
+                        } 
+                    } 
+                }
+            });
+        }
+
+        async function generateTeamRules() {
+            if (!userResults.checkedPhrases || userResults.checkedPhrases.length === 0) {
+                document.getElementById('teamRulesTextarea').value = "먼저 체크리스트를 진행하고 개선할 항목을 선택해주세요. AI가 그라운드룰을 추천해 드립니다.";
+                return;
+            }
+            const button = document.getElementById('generateRulesBtn');
+            toggleButtonLoading(button, true);
+            const existingRules = document.getElementById('teamRulesTextarea').value.trim();
+            const prompt = `당신은 하버드 비즈니스 리뷰(HBR)의 조직 문화 전문 에디터입니다. 한 리더가 개선하고 싶은 자신의 소통 습관은 다음과 같습니다: "${userResults.checkedPhrases.join('", "')}".
+또한, 이 리더는 팀과 함께 다음과 같은 소통 규칙을 이미 고민하고 있습니다: "${existingRules || '아직 작성된 규칙이 없습니다.'}"
+이 두 가지 정보(리더의 개선점, 기존 규칙 초안)를 종합적으로 고려하여, 팀의 심리적 안정감과 협업을 증진시킬 수 있는 실용적이고 긍정적인 소통 규칙(Ground Rule) 3가지를 한국어로 제안해주세요.
+**생성 가이드:**
+- 기존 규칙이 있다면, 그것을 보완하거나 더 발전시키는 새로운 아이디어를 제안해야 합니다.
+- 기존 규칙과 중복되지 않는 새로운 규칙을 제안하는 것이 좋습니다.
+- 각 규칙은 번호로 시작하고, 팀 전체를 위한 구체적인 행동 약속처럼 작성해주세요. (예: 1. OOO 대신 OOO라고 말하기)
+- 최종 결과물은 번호가 매겨진 목록만 포함하고, 다른 부가 설명은 덧붙이지 마세요.`;
+            const result = await callGemini(prompt);
+            document.getElementById('teamRulesTextarea').value = result;
+            toggleButtonLoading(button, false);
+            button.querySelector('.btn-text').textContent = "💡 AI 추천 규칙 재생성";
+        }
+
+        async function handleRephraseClick(event) {
+            if (!event.target.matches('.rephrase-btn, .rephrase-btn *')) return;
+            const button = event.target.closest('.rephrase-btn');
+            const index = button.dataset.rephraseIndex;
+            const q = questions[index];
+            const textarea = button.closest('.pl-6').querySelector('.rephrase-textarea');
+            toggleButtonLoading(button, true);
+            const prompt = `당신은 리더십 코치입니다. 리더가 "${q.text}"라는 말을 "${q.context}" 상황에서 사용합니다. 이 말은 "${q.interpretation}"처럼 부정적으로 들릴 수 있습니다. 이 말을 대체할 수 있는, 더 긍정적이고 구성원의 성장을 돕는 코칭적인 질문이나 표현 2-3가지를 한국어로 제안해주세요. 번호가 매겨진 목록 형식으로 제안만 간결하게 답변해주세요.`;
+            const result = await callGemini(prompt);
+            textarea.value = result;
+            toggleButtonLoading(button, false);
+            button.querySelector('.btn-text').textContent = "💡 다시 제안받기";
+        }
+        
+        async function downloadImage() {
+            const downloadBtn = document.getElementById('downloadImageBtn');
+            const btnText = document.getElementById('image-btn-text');
+            const originalBtnText = btnText.textContent;
+            
+            btnText.textContent = '이미지 생성 중...';
+            downloadBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            downloadBtn.disabled = true;
+
+            // Temporarily show all pages for capturing
+            const hiddenPages = [];
+            document.querySelectorAll('.main-container').forEach(page => {
+                if(page.classList.contains('hidden')) {
+                    hiddenPages.push(page);
+                    page.classList.remove('hidden');
+                }
+            });
+            
+            const elementToCapture = document.getElementById('worksheet-container');
+            
+            try {
+                const canvas = await html2canvas(elementToCapture, {
+                    allowTaint: true,
+                    useCORS: true,
+                    backgroundColor: '#0d122b', // Ensure background color is captured
+                    scale: 2 // Increase resolution for better quality
+                });
+                
+                // Create a temporary link to trigger download
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL('image/png');
+                link.download = '리더십_언어_자기성찰_워크시트.png';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+            } catch(e) {
+                console.error('Error creating image:', e);
+                alert('이미지 파일 생성에 실패했습니다. 다시 시도해주세요.');
+            }
+
+            // Restore view
+            hiddenPages.forEach(page => page.classList.add('hidden'));
+            const currentPage = document.querySelector('.page-nav-btn.active-nav')?.dataset.page || '1';
+            showPage(currentPage);
+            
+            btnText.textContent = originalBtnText;
+            downloadBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            downloadBtn.disabled = false;
+        }
+    </script>
+</body>
+</html>
+
